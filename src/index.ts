@@ -16,9 +16,14 @@ export default function createFeature(): Feature {
           ] },
         ],
       }]
-      ui(ctx).panel(ctx, 'appearance', components, {
-        'theme.options': () => themes.snapshot().themes.map(({ id, label }: { id: string; label: string }) => ({ value: id, label })),
-      }, {
+      const registry = ui(ctx)
+      // The theme registry is in memory and changes with installed theme plugins, so it is read on every query.
+      registry.optionSource(ctx, 'theme.options', {
+        cache: false,
+        access: { capability: 'system.manage' },
+        resolve: () => themes.snapshot().themes.map(({ id, label }: { id: string; label: string }) => ({ value: id, label })),
+      })
+      registry.panel(ctx, 'appearance', components, {}, {
         'theme.appearance.save': input => themes.select(input),
       })
       ctx.inject(['mas.settings'], scope => {
