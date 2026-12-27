@@ -30,7 +30,7 @@
   "publishConfig": {
     "access": "public"
   },
-  "description": "AUTO-MAS appearance Cordis component",
+  "description": "MASzuran appearance Cordis component",
   "mas": {
     "hidden": false,
     "category": "core",
